@@ -55,13 +55,14 @@
                 <p id="result-message" class="result-message" aria-live="polite">가위, 바위, 보를 선택!</p>
 
                 <div class="choice-group" role="group" aria-label="가위바위보 선택">
-                    <button type="button" class="btn btn-primary choice-btn" data-choice="가위">가위</button>
-                    <button type="button" class="btn btn-primary choice-btn" data-choice="바위">바위</button>
-                    <button type="button" class="btn btn-primary choice-btn" data-choice="보">보</button>
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="가위" aria-label="가위">✌️</button>
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="바위" aria-label="바위">✊</button>
+                    <button type="button" class="btn btn-primary choice-btn" data-choice="보" aria-label="보">✋</button>
                 </div>
 
                 <div class="action-group">
-                    <button id="next-btn" type="button" class="btn btn-secondary" disabled>다음 라운드</button>
+                    <button id="next-btn" type="button" class="btn btn-next" disabled>다음 라운드</button>
+                    <button id="quit-btn" type="button" class="btn btn-danger" disabled>게임 종료</button>
                     <button id="restart-btn" type="button" class="btn btn-secondary" disabled>재시작</button>
                 </div>
             </section>

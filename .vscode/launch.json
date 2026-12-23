@@ -8,7 +8,7 @@
             "type": "chrome",
             "request": "launch",
             "name": "Open index.html",
-            "file": "c:\\Users\\USER\\Desktop\\web-arcade\\index.html"
+            "file": "${workspaceFolder}/index.html"
         }
     ]
 }

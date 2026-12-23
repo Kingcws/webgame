@@ -14,6 +14,12 @@ const RESULT_CLASS_MAP = {
     무승부: "draw",
 };
 
+const CHOICE_ICON_MAP = {
+    가위: "✌️",
+    바위: "✊",
+    보: "✋",
+};
+
 /**
  * 선택 값이 유효한 가위·바위·보 중 하나인지 확인한다.
  * @param {unknown} choice
@@ -116,6 +122,7 @@ function initGame() {
     const finalMessageEl = document.querySelector("#final-message");
     const startBtn = document.querySelector("#start-btn");
     const nextBtn = document.querySelector("#next-btn");
+    const quitBtn = document.querySelector("#quit-btn");
     const restartBtn = document.querySelector("#restart-btn");
     const choiceBtns = document.querySelectorAll(".choice-btn");
 
@@ -130,8 +137,10 @@ function initGame() {
         lossesEl.textContent = String(gameState.losses);
         drawsEl.textContent = String(gameState.draws);
 
-        playerChoiceEl.textContent = gameState.playerChoice ?? "?";
-        computerChoiceEl.textContent = gameState.computerChoice ?? "?";
+        playerChoiceEl.textContent = CHOICE_ICON_MAP[gameState.playerChoice] ?? "?";
+        playerChoiceEl.setAttribute("aria-label", gameState.playerChoice ?? "선택 대기");
+        computerChoiceEl.textContent = CHOICE_ICON_MAP[gameState.computerChoice] ?? "?";
+        computerChoiceEl.setAttribute("aria-label", gameState.computerChoice ?? "선택 대기");
 
         if (gameState.result) {
             resultMessageEl.textContent = `라운드 결과: ${gameState.result}`;
@@ -156,6 +165,7 @@ function initGame() {
             btn.disabled = !canChoose;
         });
         nextBtn.disabled = gameState.state !== "review";
+        quitBtn.disabled = gameState.state !== "choosing" && gameState.state !== "review";
         restartBtn.disabled = gameState.state !== "finished";
     }
 
@@ -223,8 +233,18 @@ function initGame() {
         render();
     }
 
+    function quitGame() {
+        if (gameState.state !== "choosing" && gameState.state !== "review") {
+            return;
+        }
+        resetAllValues();
+        gameState.state = "ready";
+        render();
+    }
+
     startBtn.addEventListener("click", startGame);
     nextBtn.addEventListener("click", nextRound);
+    quitBtn.addEventListener("click", quitGame);
     restartBtn.addEventListener("click", restartGame);
     choiceBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
