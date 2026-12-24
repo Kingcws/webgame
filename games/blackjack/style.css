@@ -14,6 +14,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow-x: hidden;
 }
 
 .container {
@@ -170,6 +171,12 @@ body {
     transition: background-color 0.15s ease;
 }
 
+.action-bar .btn {
+    padding: 10px 6px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
 .btn:focus-visible {
     outline: 3px solid #60A5FA;
     outline-offset: 2px;
@@ -247,5 +254,7 @@ body {
 
     .action-bar .btn {
         min-width: 140px;
+        padding: 10px 12px;
+        font-size: 16px;
     }
 }
